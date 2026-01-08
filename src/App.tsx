@@ -1,17 +1,38 @@
-import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { Features } from './components/Features';
-import { Footer } from './components/Footer';
+import { useRef } from 'react';
+import { useScroll } from 'framer-motion';
+import Hero from './components/Hero';
+import GlobeViz from './components/GlobeViz';
+import DataSection from './components/DataSection';
 
 function App() {
+  const containerRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"]
+  });
+
   return (
-    <div className="bg-black text-white min-h-screen selection:bg-blue-500/30">
-      <Navbar />
-      <main>
+    <div ref={containerRef} style={{ position: 'relative', background: 'transparent' }}>
+      
+      {/* Background Globe Layer */}
+      <GlobeViz scrollYProgress={scrollYProgress} />
+
+      {/* Content Layer */}
+      <div style={{ position: 'relative', zIndex: 10 }}>
         <Hero />
-        <Features />
-      </main>
-      <Footer />
+        <div style={{ height: '20vh' }} /> {/* Spacer */}
+        <DataSection />
+        <div style={{ height: '50vh' }}>
+            <footer style={{ 
+                textAlign: 'center', 
+                padding: '50px', 
+                color: '#444', 
+                borderTop: '1px solid #111' 
+            }}>
+                Delivery Beta © 2026. Data is beautiful.
+            </footer>
+        </div>
+      </div>
     </div>
   );
 }
