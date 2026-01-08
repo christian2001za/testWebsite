@@ -26,7 +26,7 @@ export const Hero = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-5xl md:text-7xl lg:text-8xl font-heading font-medium tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60 mb-8"
         >
-          Automate the<br />Impossible.
+          Automate the<br />Impossible. Met Jelle. (mister lee)
         </motion.h1>
 
         <motion.p
